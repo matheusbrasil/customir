@@ -3,8 +3,9 @@
 > **Requirement: these effects only work on a pedal running the unofficial community test firmware for the
 > MS-60B+ (phase 8D). They do not work on ZOOM's official firmware.** On the official firmware they can be
 > installed, but the pedal never loads their IR file, so they play no IR (only the EQ'd dry signal), the amp's own
-> cabinet stays on, and the one-CUSTOMIR-per-patch rule is missing. The test firmware is not in this repository,
-> is not made or supported by ZOOM, and is for testing only.
+> cabinet stays on, and the one-CUSTOMIR-per-patch rule is missing. The test firmware is not made or supported by
+> ZOOM and is for testing only. It is published separately, as a patcher you apply to ZOOM's own updater:
+> [unofficial-zoom-ms60bplus-firmware](https://github.com/matheusbrasil/unofficial-zoom-ms60bplus-firmware).
 
 Three fixed effects built from one kernel, each playing its own IR file, modelled on the MS-80IR+ IR effect.
 
@@ -12,17 +13,17 @@ Three fixed effects built from one kernel, each playing its own IR file, modelle
 
 Shared for testing and for the experience of other ZOOM MS Plus users. It is an independent, unofficial project,
 not affiliated with or endorsed by ZOOM Corporation; ZOOM and MS-60B+ are ZOOM's trademarks, named only to say what
-this works with. Everything here was written for this project: the effect source, the build and conversion tools,
-the icons and the CustomIR Manager. Released under the MIT license (`LICENSE`); vendored StompHacks files keep
-their own MIT license (`manager/LICENSE-StompHacks.txt`).
+this works with. The effect source, the build and conversion tools, the icons and the CustomIR Manager were
+written for this project, except the parts credited under [Credits](#credits). Released under the MIT license
+(`LICENSE`); the vendored StompHacks files keep their own MIT license (`manager/LICENSE-StompHacks.txt`).
 
 Ready-built files are on the [Releases](https://github.com/matheusbrasil/customir/releases) page:
 `CustomIR-v1.0-MS-60B-Plus.zip` holds the three built effects (.ZD2 + .ZIC), `CustomIR Manager.exe` and a short
 read-me.
 
 Not included, on purpose:
-- ZOOM's firmware, updaters, effects or IR files, and the community test firmware itself (it is built from ZOOM's
-  code, so it isn't ours to distribute). See the requirement at the top.
+- ZOOM's firmware, updaters, effects or IR files. The community test firmware is built on your PC from ZOOM's own
+  updater by the patcher in the firmware repository linked at the top.
 - Any impulse responses. Use your own IRs or ones whose licence lets you use them; the CustomIR Manager converts
   them on your PC.
 - Build outputs in git (built effects, the Manager exe): they are on the Releases page, or rebuild them with the
@@ -48,8 +49,9 @@ stock firmware with ZOOM's own updater.
 
 ## Using them
 
-1. Install the community test firmware (8D) with its updater, then the three effects (StompHacks
-   `pedal_diy.py install`).
+1. Install the community test firmware (8D): build its updater with the patcher in
+   [unofficial-zoom-ms60bplus-firmware](https://github.com/matheusbrasil/unofficial-zoom-ms60bplus-firmware) and run
+   it. Then install the three effects (StompHacks `pedal_diy.py install`).
 2. Load IRs with the **CustomIR Manager** (`manager/`, see its README): pick a WAV, it converts and uploads it
    and reads it back. Then select another patch and come back - the pedal loads the IR when the patch loads.
 3. Put one CUSTOMIR after an amp. The firmware then:
@@ -148,3 +150,19 @@ git): `out/` upload pairs, `build/` reports, `effect/tables.bin`, `manager/dist/
 ## Open
 
 - Nothing pending. A longer IR (2,048 taps, like Zoom) would need a bigger slot buffer than the firmware gives.
+
+## Credits
+
+- [thammer/stomphacks](https://github.com/thammer/stomphacks) (MIT, Thomas Hammer):
+  - the effects are built with its clean-room .ZD2 pipeline (`zd2_make_effect.py`) and follow its effect ABI
+    contract (`sh_params.h`, docs/building-effects.md);
+  - they are installed with its fail-closed `pedal_diy.py`;
+  - ids follow its author-ledger scheme, and the cycle probe uses its playground id;
+  - the CustomIR Manager vendors its `file_session.py` (pedal file transfers) and `test/mock_pedal.py` unchanged.
+- [thammer/zoom-explorer](https://github.com/thammer/zoom-explorer) (MIT): its documentation of the MS Plus SysEx
+  protocol (device identity, command list) was used in the firmware analysis behind this project. No zoom-explorer
+  code is in this repository.
+- Both build on [mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2).
+- `tools/zic.py` (icon drawing, MIT) comes from the same author's Duke DI project.
+- The knob laws and filter designs follow ZOOM's MS-80IR+ IR effect, decoded from its firmware. The tables are
+  computed by `tools/bake_tables.py`; no ZOOM code or data is copied.

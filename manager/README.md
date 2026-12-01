@@ -2,7 +2,8 @@
 
 A small Windows app for the CUSTOMIR1/2/3 effects on a ZOOM MS-60B+ running the patched firmware (phase 8D or later).
 
-> **Only useful with the unofficial community test firmware (phase 8D) for the MS-60B+.** On ZOOM's official
+> **Only useful with the unofficial community test firmware (phase 8D) for the MS-60B+**
+> ([unofficial-zoom-ms60bplus-firmware](https://github.com/matheusbrasil/unofficial-zoom-ms60bplus-firmware)). On ZOOM's official
 > firmware the app can still upload IR files, but the CUSTOMIR effects never play them. Not made or supported by ZOOM.
 
 - Shows, for each CUSTOMIR, whether the effect is installed and whether an IR is loaded (and which one, when it was
@@ -49,3 +50,9 @@ MIDI driver. Close other programs that use the pedal's MIDI port first.
 `pyinstaller --onefile --windowed --name "CustomIR Manager" --noconfirm --clean --add-data "<abs path>\LICENSE-StompHacks.txt;." --workpath C:\tmp\cirm-work --specpath C:\tmp\cirm-work --distpath dist cir_manager.pyw`
 
 Then copy `README.md` into `dist/`.
+
+## Credits
+`file_session.py` and `test/mock_pedal.py` are [StompHacks](https://github.com/thammer/stomphacks) files (MIT,
+Thomas Hammer), vendored unchanged. The MS Plus SysEx protocol is documented by StompHacks and by
+[zoom-explorer](https://github.com/thammer/zoom-explorer) (MIT), both built on
+[zoom-zt2](https://github.com/mungewell/zoom-zt2).
