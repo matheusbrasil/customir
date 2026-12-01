@@ -2,6 +2,9 @@
 
 A small Windows app for the CUSTOMIR1/2/3 effects on a ZOOM MS-60B+ running the patched firmware (phase 8D or later).
 
+> **Only useful with the unofficial community test firmware (phase 8D) for the MS-60B+.** On ZOOM's official
+> firmware the app can still upload IR files, but the CUSTOMIR effects never play them. Not made or supported by ZOOM.
+
 - Shows, for each CUSTOMIR, whether the effect is installed and whether an IR is loaded (and which one, when it was
   loaded from this PC).
 - **Load IR...** takes a WAV (44.1/48/88.2/96/176.4/192 kHz, 16/24/32-bit or float, mono or stereo) or a ready

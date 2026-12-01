@@ -1,7 +1,12 @@
 # CUSTOMIR1..3: user-IR cabinets for the ZOOM MS-60B+
 
+> **Requirement: these effects only work on a pedal running the unofficial community test firmware for the
+> MS-60B+ (phase 8D). They do not work on ZOOM's official firmware.** On the official firmware they can be
+> installed, but the pedal never loads their IR file, so they play no IR (only the EQ'd dry signal), the amp's own
+> cabinet stays on, and the one-CUSTOMIR-per-patch rule is missing. The test firmware is not in this repository,
+> is not made or supported by ZOOM, and is for testing only.
+
 Three fixed effects built from one kernel, each playing its own IR file, modelled on the MS-80IR+ IR effect.
-They need a patched pedal firmware (phase 8D), which is installed separately and is **not** in this repository.
 
 ## About this repository
 
@@ -12,9 +17,8 @@ the icons and the CustomIR Manager. Vendored StompHacks files keep their MIT lic
 (`manager/LICENSE-StompHacks.txt`).
 
 Not included, on purpose:
-- ZOOM's firmware, updaters, effects or IR files, and the patched firmware (it is built from ZOOM's code, so it
-  isn't ours to distribute). Without it the effects install and run, but the pedal does not load their .ZIR, so
-  they play only the EQ'd dry signal.
+- ZOOM's firmware, updaters, effects or IR files, and the community test firmware itself (it is built from ZOOM's
+  code, so it isn't ours to distribute). See the requirement at the top.
 - Any impulse responses. Use your own IRs or ones whose licence lets you use them; the CustomIR Manager converts
   them on your PC.
 - Build outputs (built effects, the Manager exe); rebuild them with the steps below.
@@ -39,7 +43,8 @@ stock firmware with ZOOM's own updater.
 
 ## Using them
 
-1. Install the patched firmware (8D) with its updater, then the three effects (StompHacks `pedal_diy.py install`).
+1. Install the community test firmware (8D) with its updater, then the three effects (StompHacks
+   `pedal_diy.py install`).
 2. Load IRs with the **CustomIR Manager** (`manager/`, see its README): pick a WAV, it converts and uploads it
    and reads it back. Then select another patch and come back - the pedal loads the IR when the patch loads.
 3. Put one CUSTOMIR after an amp. The firmware then:
