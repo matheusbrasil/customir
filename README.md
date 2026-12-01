@@ -151,6 +151,14 @@ git): `out/` upload pairs, `build/` reports, `effect/tables.bin`, `manager/dist/
 
 - Nothing pending. A longer IR (2,048 taps, like Zoom) would need a bigger slot buffer than the firmware gives.
 
+## Related
+
+- [unofficial-zoom-ms60bplus-firmware](https://github.com/matheusbrasil/unofficial-zoom-ms60bplus-firmware): the
+  community test firmware these effects need, as a patcher.
+- [firmware-ms60bplus-analysis](https://github.com/matheusbrasil/firmware-ms60bplus-analysis): the firmware analysis behind both, covering
+  the effect host and ABI, the DSP budget, how .ZIR files are loaded, and guides for safe testing and adding
+  features.
+
 ## Credits
 
 - [thammer/stomphacks](https://github.com/thammer/stomphacks) (MIT, Thomas Hammer):
