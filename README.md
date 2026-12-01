@@ -13,15 +13,19 @@ Three fixed effects built from one kernel, each playing its own IR file, modelle
 Shared for testing and for the experience of other ZOOM MS Plus users. It is an independent, unofficial project,
 not affiliated with or endorsed by ZOOM Corporation; ZOOM and MS-60B+ are ZOOM's trademarks, named only to say what
 this works with. Everything here was written for this project: the effect source, the build and conversion tools,
-the icons and the CustomIR Manager. Vendored StompHacks files keep their MIT license
-(`manager/LICENSE-StompHacks.txt`).
+the icons and the CustomIR Manager. Released under the MIT license (`LICENSE`); vendored StompHacks files keep
+their own MIT license (`manager/LICENSE-StompHacks.txt`).
+
+The ready-to-run CustomIR Manager (`CustomIR Manager.exe`) is on the
+[Releases](https://github.com/matheusbrasil/customir/releases) page.
 
 Not included, on purpose:
 - ZOOM's firmware, updaters, effects or IR files, and the community test firmware itself (it is built from ZOOM's
   code, so it isn't ours to distribute). See the requirement at the top.
 - Any impulse responses. Use your own IRs or ones whose licence lets you use them; the CustomIR Manager converts
   them on your PC.
-- Build outputs (built effects, the Manager exe); rebuild them with the steps below.
+- Build outputs in git (built effects, the Manager exe); rebuild them with the steps below. The Manager exe is
+  published on the Releases page.
 
 Use at your own risk. Custom effects and firmware can make a pedal misbehave; keep a backup, follow StompHacks'
 safety rules (install with Auto Save off, never save a patch with an untested effect), and know how to restore the

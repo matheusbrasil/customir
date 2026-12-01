@@ -15,7 +15,9 @@ A small Windows app for the CUSTOMIR1/2/3 effects on a ZOOM MS-60B+ running the 
   IR file, grey = effect not installed (its **Load IR...** button stays disabled).
 - After a load, select another patch on the pedal and come back: the pedal loads the IR when the patch loads.
 
-Run: `dist/CustomIR Manager.exe` once built (single file, no Python needed; copy it anywhere). Or, with Python, the
+Run: `CustomIR Manager.exe` from the [Releases](https://github.com/matheusbrasil/customir/releases) page, or
+`dist/CustomIR Manager.exe` once built (single file, no Python needed; copy it anywhere). It is not code-signed,
+so Windows SmartScreen may warn before the first run; check its SHA-256 against the release notes. Or, with Python, the
 `cir_manager.pyw` (Python 3.8+ with tkinter, nothing else). No ZOOM driver: it uses the Windows
 MIDI driver. Close other programs that use the pedal's MIDI port first.
 
