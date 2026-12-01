@@ -1,0 +1,19 @@
+# Build outputs (rebuild with tools/build.sh)
+build/
+out/
+probe/build*/
+/test/
+effect/tables.bin
+manager/dist/
+__pycache__/
+*.pyc
+
+# Impulse responses: never commit IR files (third-party IRs are not ours to share)
+*.ZIR
+*.zir
+*.wav
+*.WAV
+
+# Local only
+tools/local.env
+*.lnk

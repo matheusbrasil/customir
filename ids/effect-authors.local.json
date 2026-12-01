@@ -1,0 +1,39 @@
+{
+  "note": "Copy of the duke-di author overlay plus the CUSTOMIR ids; merged into the stomphacks clone's ledger at build time. Test tools (the CIR cycle probe, StompHacks playground id 0x09001100) do not hold ids in this range.",
+  "authors": [
+    {
+      "nickname": "matheusbrasil",
+      "name": "Matheus Brasil",
+      "low16": "0xa000-0xa03f",
+      "prefix": "MB",
+      "status": "assigned",
+      "effects": [
+        {
+          "name": "FETCOMP",
+          "id": "0100a000",
+          "category": "DYNAMICS"
+        },
+        {
+          "name": "Duke DI",
+          "id": "0400a001",
+          "category": "PREAMP (MS-60B+)"
+        },
+        {
+          "name": "CustomIR1",
+          "id": "0900a002",
+          "category": "SFX (MS-60B+), user IR cabinet"
+        },
+        {
+          "name": "CustomIR2",
+          "id": "0900a003",
+          "category": "SFX (MS-60B+), user IR cabinet"
+        },
+        {
+          "name": "CustomIR3",
+          "id": "0900a004",
+          "category": "SFX (MS-60B+), user IR cabinet"
+        }
+      ]
+    }
+  ]
+}
